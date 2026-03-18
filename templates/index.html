@@ -1,0 +1,46 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Главная страница</title>
+    <link rel="stylesheet" href="{% static 'index.css' %}">
+</head>
+<body>
+    <header>
+        <h1>Кинотеатр</h1>
+    </header>
+
+    <nav class="categories">
+        {% for category in categories %}
+            <a href="/category/{{category.slug}}">{{ category.name }}</a>
+        {% endfor %}
+    </nav>
+
+    <div class="container">
+        <aside class="sidebar">
+            <h3>Жанры</h3>
+            <ul>
+                {% for genre in genres %}
+                    <li><a href="#">{{ genre.name }}</a></li>
+                {% endfor %}
+            </ul>
+        </aside>
+
+        <section class="movies">
+    {% for movie in movies %}
+    <a href="/movie/{{movie.id}}" style="text-decoration: none; color: inherit;">
+        <div class="movie-card">
+            {% if movie.image %}
+                <img src="{{ movie.image.url }}" alt="{{ movie.name }}">
+        
+            {% endif %}
+            <h4>{{ movie.name }}</h4>
+            <p>{{ movie.created_date }}</p>
+        </div>
+    </a>
+    {% endfor %}
+</section>
+    </div>
+</body>
+</html>
