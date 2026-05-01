@@ -1,0 +1,19 @@
+.delete{
+    align-items: center;
+    margin-left: 650px;
+    display: flex;
+    gap: 20px;
+    .butt{
+        padding: 12px;
+        border-radius: 8px;
+        border: none;
+        background: #667eea;
+        color: white;
+        font-size: 15px;
+        cursor: pointer;
+        transition: 0.3s;
+        a{
+            color: white;
+        }
+    }
+}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+    <h2>Вы уверены, что хотите удалить "{{ object.name }}"?</h2>
+
+    <form method="post">
+        {% csrf_token %}
+        <div class="delete">
+            <button type="submit" class="butt">Удалить</button>
+            <button type="submit" class="butt"><a href="{% url 'main_page' %}">Отмена</a></button>
+            
+        </div>
+    </form>
+
+{% endblock %}

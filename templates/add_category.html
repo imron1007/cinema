@@ -1,0 +1,73 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Добавить Категорию</title>
+    <link rel="stylesheet" href="{% static 'add_category.css' %}">
+</head>
+<body>
+    <style>
+    body {
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+
+    form {
+        background: white;
+        padding: 40px;
+        border-radius: 15px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        width: 320px;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    h2 {
+        margin-top: 100px;
+        position: absolute;
+        top: 80px;
+        color: black;
+        font-size: 28px;
+    }
+
+    input {
+        padding: 12px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        font-size: 14px;
+        transition: 0.3s;
+    }
+
+
+button {
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    background: #667eea;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+
+
+    </style>
+
+<h2>Добавить Категорию</h2>
+
+
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+   
+    <input type="text" name="name" placeholder="Название жанра" required>
+    <input type="text" name="slug" placeholder="Слаг" required>
+    <button type="submit">Сохранить</button>
+</form>
+</body>
+</html>
